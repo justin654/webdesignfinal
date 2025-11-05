@@ -1,0 +1,353 @@
+/* ==========================================
+   JUSTIN'S RETRO GAME COLLECTION - GLOBAL STYLES
+   Bringing back the glory days of 90s web design!
+   ========================================== */
+
+/* CSS RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY - Classic retro dark theme with pixel font */
+body {
+    font-family: 'Press Start 2P', cursive;
+    background-color: #000000;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 255, 0, 0.03) 2px,
+            rgba(0, 255, 0, 0.03) 4px
+        );
+    color: #00ff00;
+    line-height: 1.8;
+    font-size: 12px;
+    min-height: 100vh;
+    position: relative;
+    /* Retro CRT scanline effect */
+    animation: flicker 0.15s infinite;
+}
+
+/* Subtle screen flicker for CRT effect */
+@keyframes flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.98; }
+    100% { opacity: 1; }
+}
+
+/* Add a subtle vignette effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 60%, rgba(0, 0, 0, 0.6) 100%);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* HEADER STYLES */
+header {
+    background: linear-gradient(180deg, #1a0033 0%, #2d0052 100%);
+    border: 4px solid #ff00ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px;
+    box-shadow:
+        0 0 20px #ff00ff,
+        inset 0 0 20px rgba(255, 0, 255, 0.2);
+    text-align: center;
+    position: relative;
+}
+
+/* Animated glow effect on header */
+header::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff);
+    border-radius: 10px;
+    z-index: -1;
+    opacity: 0.5;
+    animation: borderGlow 3s linear infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+}
+
+/* LOGO STYLES */
+.logo {
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px #00ffff);
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* NAVIGATION STYLES - Classic button style */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0;
+}
+
+nav li {
+    display: inline-block;
+}
+
+nav a {
+    display: inline-block;
+    padding: 12px 20px;
+    background: linear-gradient(180deg, #0066cc 0%, #0044aa 100%);
+    color: #ffff00;
+    text-decoration: none;
+    border: 3px solid #00ffff;
+    border-radius: 8px;
+    font-size: 10px;
+    text-transform: uppercase;
+    box-shadow:
+        0 0 10px #00ffff,
+        inset 0 0 10px rgba(0, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated background on hover */
+nav a::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 0, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+nav a:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+nav a:hover {
+    background: linear-gradient(180deg, #0088ff 0%, #0066dd 100%);
+    color: #ffffff;
+    border-color: #ffff00;
+    box-shadow:
+        0 0 20px #ffff00,
+        inset 0 0 15px rgba(255, 255, 0, 0.4);
+    transform: translateY(-2px) scale(1.05);
+}
+
+nav a:active {
+    transform: translateY(0px) scale(0.98);
+    box-shadow:
+        0 0 10px #ffff00,
+        inset 0 0 20px rgba(255, 255, 0, 0.5);
+}
+
+/* MAIN CONTENT AREA */
+main {
+    margin: 20px;
+    padding: 30px;
+    background: linear-gradient(135deg, #001a33 0%, #002244 100%);
+    border: 4px solid #00ffff;
+    border-radius: 10px;
+    box-shadow:
+        0 0 30px rgba(0, 255, 255, 0.5),
+        inset 0 0 30px rgba(0, 255, 255, 0.1);
+    min-height: 500px;
+}
+
+/* HEADING STYLES - Classic neon effect */
+h1, h2, h3 {
+    color: #ff00ff;
+    text-shadow:
+        0 0 10px #ff00ff,
+        0 0 20px #ff00ff,
+        0 0 30px #ff00ff;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: neonPulse 2s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+    0%, 100% {
+        text-shadow:
+            0 0 10px #ff00ff,
+            0 0 20px #ff00ff,
+            0 0 30px #ff00ff;
+    }
+    50% {
+        text-shadow:
+            0 0 15px #ff00ff,
+            0 0 30px #ff00ff,
+            0 0 45px #ff00ff,
+            0 0 60px #ff00ff;
+    }
+}
+
+h1 {
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+h2 {
+    font-size: 18px;
+    margin-top: 30px;
+}
+
+h3 {
+    font-size: 14px;
+    color: #00ffff;
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff;
+}
+
+/* PARAGRAPH STYLES */
+p {
+    margin-bottom: 15px;
+    color: #00ff00;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+    line-height: 2;
+}
+
+/* LINK STYLES - Underlined neon links */
+a {
+    color: #00ffff;
+    text-decoration: underline;
+    text-shadow: 0 0 5px #00ffff;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #ffff00;
+    text-shadow:
+        0 0 10px #ffff00,
+        0 0 20px #ffff00;
+}
+
+a:visited {
+    color: #ff00ff;
+}
+
+/* FOOTER STYLES */
+footer {
+    background: linear-gradient(180deg, #1a0033 0%, #2d0052 100%);
+    border: 4px solid #ff00ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px;
+    text-align: center;
+    box-shadow:
+        0 0 20px #ff00ff,
+        inset 0 0 20px rgba(255, 0, 255, 0.2);
+}
+
+footer p {
+    color: #00ffff;
+    font-size: 10px;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+/* IMAGE STYLES */
+img {
+    max-width: 100%;
+    height: auto;
+    border: 3px solid #00ffff;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+/* STRONG/BOLD TEXT */
+strong {
+    color: #ffff00;
+    text-shadow: 0 0 5px #ffff00;
+}
+
+/* SCROLLBAR STYLING - Retro green on black */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000000;
+    border: 2px solid #00ff00;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ff00 0%, #00cc00 100%);
+    border: 2px solid #000000;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00ffff 0%, #00cccc 100%);
+    box-shadow: 0 0 10px #00ffff;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    body {
+        font-size: 10px;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+
+    h2 {
+        font-size: 14px;
+    }
+
+    h3 {
+        font-size: 12px;
+    }
+
+    nav a {
+        font-size: 8px;
+        padding: 10px 15px;
+    }
+
+    .logo {
+        max-width: 250px;
+    }
+
+    main {
+        padding: 15px;
+    }
+}
+
+/* SELECTION STYLING */
+::selection {
+    background: #ff00ff;
+    color: #000000;
+}
+
+::-moz-selection {
+    background: #ff00ff;
+    color: #000000;
+}

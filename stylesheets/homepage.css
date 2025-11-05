@@ -1,0 +1,261 @@
+/* ==========================================
+   HOMEPAGE SPECIFIC STYLES
+   Extra retro flair for the landing page!
+   ========================================== */
+
+/* ABOUT & FEATURED CONTAINER */
+.about-featured-container {
+    margin-bottom: 30px;
+}
+
+/* ABOUT SECTION - Classic geocities style */
+.about {
+    background: linear-gradient(135deg, #330066 0%, #660099 100%);
+    border: 4px double #ffff00;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow:
+        0 0 25px rgba(255, 255, 0, 0.6),
+        inset 0 0 25px rgba(255, 255, 0, 0.2);
+    position: relative;
+    animation: aboutGlow 4s ease-in-out infinite;
+}
+
+@keyframes aboutGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 25px rgba(255, 255, 0, 0.6),
+            inset 0 0 25px rgba(255, 255, 0, 0.2);
+    }
+    50% {
+        box-shadow:
+            0 0 40px rgba(255, 255, 0, 0.8),
+            inset 0 0 35px rgba(255, 255, 0, 0.3);
+    }
+}
+
+.about h2 {
+    color: #ffff00;
+    text-shadow:
+        0 0 10px #ffff00,
+        0 0 20px #ffff00,
+        0 0 30px #ffff00;
+    font-size: 20px;
+    margin-bottom: 20px;
+    border-bottom: 3px dashed #00ffff;
+    padding-bottom: 10px;
+}
+
+/* ABOUT CONTENT LAYOUT */
+.about-content {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* ABOUT IMAGE - Polaroid style */
+.about-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border: 8px solid #ffffff;
+    border-bottom-width: 40px;
+    box-shadow:
+        0 0 20px rgba(0, 255, 255, 0.8),
+        0 10px 30px rgba(0, 0, 0, 0.5);
+    transform: rotate(-3deg);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.about-img:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow:
+        0 0 30px rgba(255, 255, 0, 1),
+        0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+.about-content p {
+    flex: 1;
+    min-width: 300px;
+    font-size: 11px;
+    line-height: 2.2;
+}
+
+/* HISTORY & GALLERY CONTAINER - Side by side teasers */
+.history-gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* TEASER SECTIONS - Matching retro boxes */
+.history-teaser,
+.gallery-preview {
+    background: linear-gradient(135deg, #003300 0%, #006600 100%);
+    border: 4px solid #00ff00;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow:
+        0 0 20px rgba(0, 255, 0, 0.6),
+        inset 0 0 20px rgba(0, 255, 0, 0.15);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated corner decorations */
+.history-teaser::before,
+.gallery-preview::before {
+    content: '▼';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    color: #ffff00;
+    font-size: 16px;
+    animation: blink 1s infinite;
+}
+
+.history-teaser::after,
+.gallery-preview::after {
+    content: '▼';
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    color: #ffff00;
+    font-size: 16px;
+    animation: blink 1s infinite 0.5s;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.history-teaser:hover,
+.gallery-preview:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow:
+        0 0 35px rgba(0, 255, 0, 0.9),
+        inset 0 0 30px rgba(0, 255, 0, 0.25);
+    border-color: #ffff00;
+}
+
+.history-teaser h2,
+.gallery-preview h2 {
+    color: #00ffff;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.history-teaser p,
+.gallery-preview p {
+    color: #ffffff;
+    font-size: 10px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+/* TEASER IMAGES - Retro border effects */
+.timeline-snippet-img,
+.gallery-snippet-img {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    border: 3px solid #ffff00;
+    border-radius: 8px;
+    box-shadow:
+        0 0 20px rgba(255, 255, 0, 0.7),
+        0 5px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.timeline-snippet-img:hover,
+.gallery-snippet-img:hover {
+    transform: scale(1.05);
+    box-shadow:
+        0 0 35px rgba(255, 255, 0, 1),
+        0 8px 30px rgba(0, 0, 0, 0.7);
+    border-color: #ff00ff;
+}
+
+/* Link styling for teaser images */
+.history-teaser a,
+.gallery-preview a {
+    text-decoration: none;
+    display: block;
+}
+
+/* VISITOR COUNTER STYLE (if you want to add one) */
+.visitor-counter {
+    background: #000000;
+    border: 3px solid #00ff00;
+    padding: 10px 15px;
+    display: inline-block;
+    margin: 20px auto;
+    font-size: 10px;
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00;
+    border-radius: 5px;
+    box-shadow:
+        0 0 15px rgba(0, 255, 0, 0.8),
+        inset 0 0 10px rgba(0, 255, 0, 0.2);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .about-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .about-img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .history-gallery-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about h2 {
+        font-size: 16px;
+    }
+
+    .history-teaser h2,
+    .gallery-preview h2 {
+        font-size: 14px;
+    }
+}
+
+/* RETRO ANIMATED BACKGROUND (optional enhancement) */
+@keyframes stars {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100px; }
+}
+
+.about-featured-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(2px 2px at 60px 70px, #ffffff, transparent),
+        radial-gradient(1px 1px at 50px 50px, #ffffff, transparent),
+        radial-gradient(1px 1px at 130px 80px, #ffffff, transparent),
+        radial-gradient(2px 2px at 90px 10px, #ffffff, transparent);
+    background-size: 200px 100px;
+    animation: stars 3s linear infinite;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+}

@@ -1,0 +1,388 @@
+/* ==========================================
+   REFERENCES PAGE STYLES
+   Retro table styling with classic web aesthetics
+   ========================================== */
+
+/* PAGE TITLE */
+main h1 {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    color: #ff00ff;
+    text-shadow:
+        0 0 10px #ff00ff,
+        0 0 20px #ff00ff,
+        0 0 30px #ff00ff;
+    border-bottom: 4px double #00ffff;
+}
+
+/* TABLE CONTAINER - Scrollable on small screens */
+.table-container {
+    overflow-x: auto;
+    border: 4px solid #00ffff;
+    border-radius: 10px;
+    box-shadow:
+        0 0 30px rgba(0, 255, 255, 0.7),
+        inset 0 0 20px rgba(0, 255, 255, 0.1);
+    background: linear-gradient(135deg, #001a33 0%, #002244 100%);
+    padding: 5px;
+}
+
+/* TABLE STYLES - Classic retro data table */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: linear-gradient(135deg, #1a0033 0%, #2d0052 100%);
+    border: 3px solid #ff00ff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow:
+        0 0 25px rgba(255, 0, 255, 0.6),
+        inset 0 0 25px rgba(255, 0, 255, 0.1);
+}
+
+/* TABLE HEADER - Bright neon style */
+thead {
+    background: linear-gradient(180deg, #4a0082 0%, #2d0052 100%);
+    position: relative;
+}
+
+thead::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+    background-size: 200% 100%;
+    animation: rainbowSlide 3s linear infinite;
+}
+
+@keyframes rainbowSlide {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+thead tr {
+    border-bottom: 4px solid #00ffff;
+}
+
+/* TABLE HEADERS */
+th {
+    padding: 18px 20px;
+    text-align: left;
+    font-size: 13px;
+    color: #ffff00;
+    text-shadow:
+        0 0 10px #ffff00,
+        0 0 20px #ffff00;
+    text-transform: uppercase;
+    border-right: 2px solid rgba(0, 255, 255, 0.3);
+    position: relative;
+}
+
+th:last-child {
+    border-right: none;
+}
+
+/* Animated underline on hover */
+th::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: #ffff00;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+th:hover::after {
+    transform: scaleX(1);
+}
+
+/* TABLE BODY */
+tbody {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* TABLE ROWS - Alternating colors */
+tbody tr {
+    border-bottom: 2px solid rgba(0, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+tbody tr:nth-child(odd) {
+    background: linear-gradient(90deg, rgba(0, 51, 102, 0.3) 0%, rgba(0, 51, 102, 0.1) 100%);
+}
+
+tbody tr:nth-child(even) {
+    background: linear-gradient(90deg, rgba(51, 0, 102, 0.3) 0%, rgba(51, 0, 102, 0.1) 100%);
+}
+
+/* Row hover effects */
+tbody tr:hover {
+    background: linear-gradient(90deg, rgba(255, 0, 255, 0.3) 0%, rgba(0, 255, 255, 0.3) 100%);
+    transform: scale(1.02);
+    box-shadow:
+        0 0 20px rgba(255, 0, 255, 0.5),
+        inset 0 0 20px rgba(0, 255, 255, 0.3);
+    border-color: #ffff00;
+    z-index: 10;
+}
+
+/* Animated highlight bar */
+tbody tr::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #ff00ff, #00ffff);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+tbody tr:hover::before {
+    opacity: 1;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.8);
+}
+
+/* TABLE CELLS */
+td {
+    padding: 15px 20px;
+    color: #00ff00;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+    font-size: 11px;
+    line-height: 1.8;
+    border-right: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+td:last-child {
+    border-right: none;
+}
+
+/* First column (Name) styling */
+td:first-child {
+    color: #00ffff;
+    font-weight: bold;
+    text-shadow:
+        0 0 5px #00ffff,
+        0 0 10px #00ffff;
+}
+
+/* Links within table cells */
+td a {
+    color: #ffff00;
+    text-decoration: underline;
+    text-shadow:
+        0 0 5px #ffff00,
+        0 0 10px #ffff00;
+    transition: all 0.3s ease;
+    position: relative;
+    display: inline-block;
+}
+
+td a::before {
+    content: '→ ';
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all 0.3s ease;
+}
+
+td a:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+td a:hover {
+    color: #ff00ff;
+    text-shadow:
+        0 0 10px #ff00ff,
+        0 0 20px #ff00ff;
+    transform: translateX(5px);
+}
+
+/* "Self" indicator styling */
+td:contains('Self') {
+    color: #ff00ff;
+    font-style: italic;
+}
+
+/* RESPONSIVE TABLE STYLES */
+@media (max-width: 1024px) {
+    table {
+        font-size: 10px;
+    }
+
+    th, td {
+        padding: 12px 15px;
+    }
+
+    th {
+        font-size: 11px;
+    }
+
+    td {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Stack table on mobile */
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    tr {
+        margin-bottom: 20px;
+        border: 3px solid #00ffff;
+        border-radius: 8px;
+        padding: 10px;
+        background: linear-gradient(135deg, #1a0033 0%, #2d0052 100%);
+    }
+
+    tr:hover {
+        transform: scale(1);
+    }
+
+    td {
+        border: none;
+        position: relative;
+        padding: 12px 12px 12px 45%;
+        text-align: left;
+        border-bottom: 1px dashed rgba(0, 255, 255, 0.3);
+    }
+
+    td:last-child {
+        border-bottom: none;
+    }
+
+    /* Add labels before each cell */
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 12px;
+        width: 40%;
+        padding-right: 10px;
+        white-space: nowrap;
+        color: #ffff00;
+        font-weight: bold;
+        text-shadow: 0 0 5px #ffff00;
+    }
+
+    /* Fallback labels if data-label not present */
+    td:nth-child(1)::before { content: 'Name: '; }
+    td:nth-child(2)::before { content: 'Location: '; }
+    td:nth-child(3)::before { content: 'Source: '; }
+}
+
+@media (max-width: 480px) {
+    main h1 {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    .table-container {
+        padding: 3px;
+        border-width: 3px;
+    }
+
+    td {
+        font-size: 9px;
+        padding: 10px 10px 10px 42%;
+    }
+
+    td::before {
+        font-size: 9px;
+        left: 10px;
+    }
+}
+
+/* LOADING STATE */
+table.loading tbody tr {
+    background: linear-gradient(
+        90deg,
+        rgba(26, 0, 51, 0.5) 0%,
+        rgba(74, 0, 130, 0.5) 50%,
+        rgba(26, 0, 51, 0.5) 100%
+    );
+    background-size: 200% 100%;
+    animation: tableLoadingShimmer 2s infinite;
+}
+
+@keyframes tableLoadingShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* EMPTY STATE */
+tbody:empty::after {
+    content: 'NO REFERENCES FOUND';
+    display: block;
+    text-align: center;
+    padding: 40px;
+    color: #ff0000;
+    font-size: 14px;
+    text-shadow:
+        0 0 10px #ff0000,
+        0 0 20px #ff0000;
+}
+
+/* CAPTION STYLING (if added) */
+caption {
+    padding: 15px;
+    font-size: 14px;
+    color: #00ffff;
+    text-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff;
+    font-weight: bold;
+    caption-side: top;
+}
+
+/* RETRO CORNER DECORATIONS */
+.table-container::before {
+    content: '╔';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    font-size: 24px;
+    color: #ffff00;
+    text-shadow: 0 0 10px #ffff00;
+    line-height: 1;
+}
+
+.table-container::after {
+    content: '╗';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    font-size: 24px;
+    color: #ffff00;
+    text-shadow: 0 0 10px #ffff00;
+    line-height: 1;
+}
+
+main::after {
+    content: '╚════════════════════════════╝';
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    color: #ffff00;
+    text-shadow: 0 0 10px #ffff00;
+    font-size: 12px;
+    letter-spacing: 2px;
+}

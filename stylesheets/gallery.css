@@ -1,0 +1,298 @@
+/* ==========================================
+   GALLERY PAGE STYLES
+   Retro image showcase with neon grid layout
+   ========================================== */
+
+/* SUB-GALLERY HEADERS - Section dividers */
+.sub-gallery-header {
+    color: #ff00ff;
+    text-align: center;
+    font-size: 18px;
+    margin: 40px 0 25px 0;
+    padding: 15px;
+    background: linear-gradient(90deg, transparent 0%, #ff00ff33 50%, transparent 100%);
+    border-top: 2px solid #ff00ff;
+    border-bottom: 2px solid #ff00ff;
+    text-shadow:
+        0 0 10px #ff00ff,
+        0 0 20px #ff00ff,
+        0 0 30px #ff00ff;
+    position: relative;
+}
+
+/* Decorative corner brackets */
+.sub-gallery-header::before {
+    content: '◄◄◄';
+    position: absolute;
+    left: 20px;
+    color: #00ffff;
+    animation: slideRight 2s ease-in-out infinite;
+}
+
+.sub-gallery-header::after {
+    content: '►►►';
+    position: absolute;
+    right: 20px;
+    color: #00ffff;
+    animation: slideLeft 2s ease-in-out infinite;
+}
+
+@keyframes slideRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+@keyframes slideLeft {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-10px); }
+}
+
+/* IMAGE GALLERY GRID - Responsive retro grid */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+    margin-bottom: 40px;
+}
+
+/* GALLERY ITEM CONTAINER */
+.gallery-item {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+/* FIGURE ELEMENT - Retro frame styling */
+.gallery-item figure {
+    background: linear-gradient(135deg, #1a0033 0%, #330066 100%);
+    border: 4px solid #00ffff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow:
+        0 0 20px rgba(0, 255, 255, 0.6),
+        inset 0 0 20px rgba(0, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated border effect */
+.gallery-item figure::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+    background-size: 400% 400%;
+    border-radius: 10px;
+    z-index: -1;
+    opacity: 0;
+    animation: gradientBorder 3s ease infinite;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item figure:hover::before {
+    opacity: 1;
+}
+
+@keyframes gradientBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.gallery-item figure:hover {
+    border-color: #ffff00;
+    box-shadow:
+        0 0 35px rgba(255, 255, 0, 0.9),
+        inset 0 0 30px rgba(255, 255, 0, 0.2);
+    transform: translateY(-5px);
+}
+
+/* GALLERY IMAGES - Retro photo styling */
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.gallery-item img:hover {
+    border-color: #ffff00;
+    box-shadow:
+        0 0 20px rgba(255, 255, 0, 0.8),
+        0 8px 25px rgba(0, 0, 0, 0.7);
+}
+
+/* FIGCAPTION - Retro label style */
+figcaption {
+    color: #00ffff;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 10px;
+    text-shadow:
+        0 0 5px #00ffff,
+        0 0 10px #00ffff;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #00ffff;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.gallery-item figure:hover figcaption {
+    color: #ffff00;
+    border-color: #ffff00;
+    text-shadow:
+        0 0 5px #ffff00,
+        0 0 10px #ffff00,
+        0 0 15px #ffff00;
+    background: rgba(255, 255, 0, 0.1);
+}
+
+/* LINK STYLING - Remove default link appearance */
+.gallery-item a {
+    text-decoration: none;
+    display: block;
+}
+
+.gallery-item a:hover {
+    text-decoration: none;
+}
+
+/* "CLICK TO ENLARGE" INDICATOR */
+.gallery-item figure::after {
+    content: '🔍 CLICK TO ENLARGE';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: #ffff00;
+    padding: 10px 15px;
+    border: 2px solid #ffff00;
+    border-radius: 5px;
+    font-size: 9px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    text-shadow:
+        0 0 5px #ffff00,
+        0 0 10px #ffff00;
+    box-shadow: 0 0 20px rgba(255, 255, 0, 0.8);
+    white-space: nowrap;
+}
+
+.gallery-item figure:hover::after {
+    opacity: 1;
+}
+
+/* MAIN TITLE STYLING */
+main h1 {
+    font-size: 22px;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 3px dashed #ff00ff;
+}
+
+/* LOADING ANIMATION (optional) */
+@keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+.gallery-item.loading figure {
+    background: linear-gradient(
+        90deg,
+        #1a0033 0%,
+        #330066 25%,
+        #660099 50%,
+        #330066 75%,
+        #1a0033 100%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+    .image-gallery {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .gallery-item img {
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .image-gallery {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    .gallery-item img {
+        height: 150px;
+    }
+
+    .sub-gallery-header {
+        font-size: 14px;
+        margin: 30px 0 20px 0;
+    }
+
+    .sub-gallery-header::before,
+    .sub-gallery-header::after {
+        display: none;
+    }
+
+    figcaption {
+        font-size: 8px;
+        padding: 5px;
+    }
+
+    .gallery-item figure::after {
+        font-size: 7px;
+        padding: 5px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .image-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item img {
+        height: 250px;
+    }
+}
+
+/* RETRO SCANLINE EFFECT ON IMAGES (subtle) */
+.gallery-item img::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+}
